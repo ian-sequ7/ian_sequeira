@@ -14,7 +14,7 @@
   function remember(v) { try { window.sessionStorage.setItem('jeff', v ? '1' : '0'); } catch (e) {} }
   var out = full || document.body.getAttribute('data-pet') === 'out' || recall();
   var hour = new Date().getHours();
-  var night = hour >= 23 || hour < 6;
+  var night = hour >= 22 || hour < 6;
   var running = false;
   var pieces = [];
 
