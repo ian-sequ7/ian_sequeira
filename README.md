@@ -1,4 +1,4 @@
-# MY Portfolio os sorts
+# MY Portfolio of sorts
 
-## simple stupid, still fun
+## professionally easily understood, still fun
 
