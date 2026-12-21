@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ian Sequeira site preview</title>
+  <title>Ian Sequeira</title>
   <link rel="canonical" href="https://ian-sequ7.github.io/ian_sequeira/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -46,6 +46,7 @@
     }
   }
   </script>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -72,13 +73,12 @@
       <div class="intro-text">
         <h1>Ian Sequeira</h1>
         <p>I am a fourth-year undergraduate studying Statistics &amp; Data Science and Economics at UC Santa Barbara. I am applying to PhD programs in statistics, computer science, and operations research for Fall 2027.</p>
-        <p>My research focuses on statistical methods for evaluating and monitoring AI systems, with applications to high-stakes domains such as insurance, healthcare, and finance. I am a research assistant in Annie Qu's lab, developing innovative anytime-valid monitoring techniques for multi-agent LLM pipelines. More on the <a href="research.html">research page</a>.</p>
+        <p>My research focuses on statistical methods for evaluating and monitoring AI systems, with applications to high-stakes domains such as insurance, healthcare, and finance. I am a research assistant in Annie Qu's lab, developing anytime-valid monitoring techniques for multi-agent LLM pipelines. More on the <a href="research.html">research page</a>.</p>
       </div>
     </div>
 
     <section class="interests" aria-labelledby="h-interests">
       <h2 id="h-interests">Research Interests <a class="aside" href="research.html">[Papers]</a></h2>
-      <p class="thread">Moving from industry to research, the idiosyncrasy I have found is that deterministically verifying critical systems as they trend toward semi- and fully autonomous states is extremely complex, with many possible answers. Some research directions I have undertaken to gather the tools this problem needs:</p>
       <ul>
         <li><b>Reliability of AI systems:</b> multi-agent LLM pipelines, LLM judges, runtime failure detection.</li>
         <li><b>Uncertainty quantification:</b> conformal prediction, anytime-valid inference, calibration of model confidence.</li>
@@ -96,11 +96,12 @@
       <a href="mailto:ian_sequeira@ucsb.edu" aria-label="Email ian_sequeira@ucsb.edu" title="ian_sequeira@ucsb.edu"><span class="icon icon-email" aria-hidden="true"></span></a>
       <a href="https://music.apple.com/profile/ian0x" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><span class="icon icon-music" aria-hidden="true"></span></a>
     </p>
-    <p class="jeff-row" hidden><button type="button" class="jeff" data-jeff>Spawn Jeff</button></p>
-    <span>&copy; 2026 Ian Sequeira</span>
+    <p class="actions"><button type="button" class="jeff" data-jeff hidden>Spawn Jeff</button><button type="button" class="theme" data-theme-toggle hidden>Dark mode</button></p>
+    <span>&copy; Ian Sequeira</span>
   </footer>
 
 </div>
+<script src="site.js" defer></script>
 <script src="pet.js" defer></script>
 </body>
 </html>

@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -47,29 +48,29 @@
     <h1>Research Advisor Finder</h1>
     <p class="lede">Personal project, Nov 2025 to Feb 2026. Next.js, FastAPI, pgvector.</p>
 
-    <video class="demo" controls preload="metadata" poster="images/research_adv_image.webp">
+    <video class="demo" controls playsinline preload="metadata" aria-label="Research Advisor Finder demo video" poster="images/research_adv_image.webp">
       <source src="videos/research-advisor-finder-video.mp4" type="video/mp4">
     </video>
 
     <div class="prose">
-      <p>This came out of my own PhD search. Skimming faculty pages was slow, and the existing tools were mostly ranked lists that didn't tell me <em>why</em> anyone was a match. I wanted something that read a CV or an interest paragraph and pointed at faculty whose actual published work overlapped, with an explanation I could read in thirty seconds.</p>
+      <p>I built Research Advisor Finder during my own PhD search. Reading faculty pages one at a time was slow, and the tools I found gave ranked lists without explaining why someone was a match. This app reads a CV or a description of research interests and returns faculty whose published work overlaps, with a short explanation for each match.</p>
 
-      <p>It indexes 15,000+ faculty across 12 STEM fields at US R1 research universities. Live at <a href="https://research-advisor-finder.vercel.app" rel="noopener noreferrer">research-advisor-finder.vercel.app</a>.</p>
+      <p>It indexes more than 15,000 faculty across 12 STEM fields at US R1 universities. It is live at <a href="https://research-advisor-finder.vercel.app" rel="noopener noreferrer">research-advisor-finder.vercel.app</a>.</p>
 
       <h2>Matching</h2>
-      <p>The search is hybrid: vector similarity over paper embeddings, full-text over abstracts, and tag matching over declared areas. Each of these catches things the other two miss, so combining them recovers more real matches than any of them alone.</p>
+      <p>The search combines three methods: vector similarity over paper embeddings, full-text search over abstracts, and tag matching over stated research areas. Each method finds matches the other two miss.</p>
 
-      <h2>Per-match reasoning</h2>
-      <p>Claude generates a per-match breakdown across three axes: Topic Alignment (do their areas overlap yours?), Paper Relevance (do their specific papers relate?), and Research Fit (is there a plausible collaboration?). The ranking arrives with reasoning rather than a bare score, which was the whole reason I built it.</p>
+      <h2>Explanations</h2>
+      <p>For each match, Claude writes a breakdown on three axes: topic alignment, paper relevance, and research fit. Every result comes with its reasoning as well as a score.</p>
 
       <h2>Modes</h2>
-      <p><strong>Search</strong> takes a plain-English description or a CV upload. <strong>Compare</strong> lets you evaluate up to three faculty side-by-side. <strong>Explore</strong> is a guided mode for students who don't yet know what to search for.</p>
+      <p><strong>Search</strong> takes a plain-English description or a CV upload. <strong>Compare</strong> shows up to three faculty side by side. <strong>Explore</strong> is a guided mode for students who do not yet know what to search for.</p>
 
       <h2>Faculty profiles</h2>
-      <p>Each professor page shows h-index, citation counts, top papers, and career-stage badges. Not because those metrics decide anything, but because they're the fastest way to orient before reading the papers themselves.</p>
+      <p>Each profile shows h-index, citation counts, top papers, and career stage, to give quick context before reading the papers.</p>
 
       <h2>Stack</h2>
-      <p>Frontend on Vercel (Next.js 15, React, Tailwind, shadcn/ui). Backend on Railway (FastAPI, PostgreSQL, pgvector). OpenAI embeddings for the vectors; Claude for the explanations.</p>
+      <p>The frontend runs on Vercel (Next.js 15, React, Tailwind, shadcn/ui). The backend runs on Railway (FastAPI, PostgreSQL, pgvector). OpenAI embeddings power the vector search and Claude writes the explanations.</p>
     </div>
 
     <p class="links"><a href="https://research-advisor-finder.vercel.app" rel="noopener noreferrer">Try it live</a><a href="https://github.com/ian-sequ7/research-advisor-finder" rel="noopener noreferrer">Code on GitHub</a><a href="experience.html#h-projects">All projects</a></p>
@@ -83,11 +84,12 @@
       <a href="mailto:ian_sequeira@ucsb.edu" aria-label="Email ian_sequeira@ucsb.edu" title="ian_sequeira@ucsb.edu"><span class="icon icon-email" aria-hidden="true"></span></a>
       <a href="https://music.apple.com/profile/ian0x" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><span class="icon icon-music" aria-hidden="true"></span></a>
     </p>
-    <p class="jeff-row" hidden><button type="button" class="jeff" data-jeff>Spawn Jeff</button></p>
-    <span>&copy; 2026 Ian Sequeira</span>
+    <p class="actions"><button type="button" class="jeff" data-jeff hidden>Spawn Jeff</button><button type="button" class="theme" data-theme-toggle hidden>Dark mode</button></p>
+    <span>&copy; Ian Sequeira</span>
   </footer>
 
 </div>
+<script src="site.js" defer></script>
 <script src="pet.js" defer></script>
 </body>
 </html>

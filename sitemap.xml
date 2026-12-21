@@ -1,21 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://ian-sequ7.github.io/ian_sequeira/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://ian-sequ7.github.io/ian_sequeira/fintel.html</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ian-sequ7.github.io/ian_sequeira/research-advisor-finder.html</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
+  <url><loc>https://ian-sequ7.github.io/ian_sequeira/</loc></url>
+  <url><loc>https://ian-sequ7.github.io/ian_sequeira/research.html</loc></url>
+  <url><loc>https://ian-sequ7.github.io/ian_sequeira/experience.html</loc></url>
+  <url><loc>https://ian-sequ7.github.io/ian_sequeira/life.html</loc></url>
+  <url><loc>https://ian-sequ7.github.io/ian_sequeira/fintel.html</loc></url>
+  <url><loc>https://ian-sequ7.github.io/ian_sequeira/research-advisor-finder.html</loc></url>
 </urlset>

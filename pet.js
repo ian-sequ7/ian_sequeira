@@ -2,6 +2,7 @@
 // He follows the pointer, hops when clicked, and chases his ball.
 // On pages with <body data-pet="full"> he is always out and also has a food bowl and a cat tree.
 // Everywhere else he stays away until the footer button calls him, and then stays for the visit.
+// <body data-pet="out"> (the 404 page) starts with him out. Late at night he starts asleep.
 // Everything is drawn from the grids below, so there are no image files. Purely decorative.
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,7 +12,9 @@
   // Whether Jeff is out. Remembered for this visit only; storage can be unavailable, so it is optional.
   function recall() { try { return window.sessionStorage.getItem('jeff') === '1'; } catch (e) { return false; } }
   function remember(v) { try { window.sessionStorage.setItem('jeff', v ? '1' : '0'); } catch (e) {} }
-  var out = full || recall();
+  var out = full || document.body.getAttribute('data-pet') === 'out' || recall();
+  var hour = new Date().getHours();
+  var night = hour >= 23 || hour < 6;
   var running = false;
   var pieces = [];
 
@@ -99,7 +102,7 @@
 
   var state = {
     x: 60, target: 60, dir: 1, hop: 0, heart: 0, rest: 0, tick: 0,
-    mode: 'free',            // free | ball | eat | nap
+    mode: night ? 'sleep' : 'free',   // free | ball | eat | nap | sleep
     bats: 0, timer: 0, bowlFull: false,
     bx: 150, by: 0, vx: 0, vy: 0
   };
@@ -132,7 +135,7 @@
     paint(cat, CAT[frame], { X: colors.ink, o: token('--paper', '#fff') }, 7 - lift + (bob || 0), state.dir < 0);
     if (state.heart > 0) {
       paint(cat, HEART, { X: colors.accent }, 1 + (state.heart > 28 ? 1 : 0), false);
-    } else if (state.mode === 'nap' && state.timer > 0) {
+    } else if ((state.mode === 'nap' && state.timer > 0) || state.mode === 'sleep') {
       var z = { el: cat.el, canvas: cat.canvas, ctx: cat.ctx };
       ctx.save();
       ctx.translate((state.dir < 0 ? 1 : 11) * S, (Math.floor(state.tick / 40) % 2) * S);
@@ -169,6 +172,7 @@
     if (state.mode === 'ball') state.target = state.bx - cat.w / 2 + (state.dir > 0 ? -10 : 10);
     if (state.mode === 'eat') state.target = bowlX() + bowl.w - 6;
     if (state.mode === 'nap') state.target = treeX() - cat.w + 10;
+    if (state.mode === 'sleep') state.target = state.x;
     state.target = Math.max(8, Math.min(state.target, max));
 
     if (!reduce && state.hop === 0 && Math.abs(state.target - state.x) > 4 && !(state.mode === 'nap' && state.timer > 0) && !(state.mode === 'eat' && state.timer > 0)) {
@@ -198,6 +202,8 @@
         if (state.timer === 0) { state.timer = 60 * 14; state.dir = 1; }
         state.timer--;
         if (state.timer <= 0) wake();
+      } else if (state.mode === 'sleep') {
+        // Asleep until clicked.
       } else if (!reduce && state.rest > 60 * 9) {
         // Nothing to do for a while: nap in the tree if there is one, otherwise wander.
         if (full && Math.random() < 0.5) { state.mode = 'nap'; }
@@ -209,7 +215,7 @@
     if (state.hop > 0) state.hop--;
     if (state.heart > 0) state.heart--;
     if (moving) frame = Math.floor(state.tick / 9) % 2 ? 'walkA' : 'walkB';
-    else if (state.mode === 'nap' && state.timer > 0) frame = 'blink';
+    else if ((state.mode === 'nap' && state.timer > 0) || state.mode === 'sleep') frame = 'blink';
     else frame = state.tick % 240 < 8 ? 'blink' : 'sit';
 
     move(cat, state.x, 0);
@@ -224,7 +230,7 @@
   }, { passive: true });
 
   cat.el.addEventListener('click', function () {
-    if (state.mode === 'nap' || state.mode === 'eat') wake();
+    if (state.mode === 'nap' || state.mode === 'eat' || state.mode === 'sleep') wake();
     state.hop = reduce ? 0 : 18;
     state.heart = 40;
   });
@@ -287,7 +293,8 @@
       if (scheme.addEventListener) scheme.addEventListener('change', drawFace);
     }
     label();
-    toggle.parentNode.hidden = false;
+    toggle.hidden = false;
+    document.addEventListener('themechange', drawFace);
     toggle.addEventListener('click', function () {
       out = !out;
       remember(out);

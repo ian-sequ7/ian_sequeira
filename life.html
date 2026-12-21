@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="site.css">
 </head>
 <body data-pet="full">
@@ -45,12 +46,12 @@
   <main id="main">
 
     <h1>Life</h1>
-    <p class="lede">Outside of research I DJ, lift, travel, surf, and mess with my car. Usually some subset of these in a given week.</p>
+    <p class="lede">Outside of research I DJ, lift, travel, mess with my car, and surf now and then. Usually some subset of these in a given week.</p>
 
       <figure class="life-wide">
         <picture>
           <source srcset="images/life-monterey.webp" type="image/webp">
-          <img src="images/life-monterey.jpg" alt="Walking a dog along the beach in Monterey, with waves breaking behind" width="1600" height="800" loading="lazy">
+          <img src="images/life-monterey.jpg" alt="Walking a dog along the beach in Monterey, with waves breaking behind" width="1600" height="800" fetchpriority="high">
         </picture>
         <figcaption>Monterey, with my favorite dog (Louis)</figcaption>
       </figure>
@@ -94,10 +95,12 @@
       <a href="mailto:ian_sequeira@ucsb.edu" aria-label="Email ian_sequeira@ucsb.edu" title="ian_sequeira@ucsb.edu"><span class="icon icon-email" aria-hidden="true"></span></a>
       <a href="https://music.apple.com/profile/ian0x" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><span class="icon icon-music" aria-hidden="true"></span></a>
     </p>
-    <span>&copy; 2026 Ian Sequeira</span>
+    <p class="actions"><button type="button" class="theme" data-theme-toggle hidden>Dark mode</button></p>
+    <span>&copy; Ian Sequeira</span>
   </footer>
 
 </div>
+<script src="site.js" defer></script>
 <script src="pet.js" defer></script>
 </body>
 </html>
