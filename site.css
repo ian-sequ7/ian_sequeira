@@ -1,5 +1,5 @@
 /* Ian Sequeira: site.css (index page)
-   Layout idea: one left-aligned reading column. One typeface, three sizes, no motion. */
+   Layout idea: a one-screen homepage and three inner pages sharing one column and one top bar. */
 
 :root {
   --paper: #fdfdfc;
@@ -64,6 +64,7 @@ figcaption, footer span { font-size: 0.95rem; color: var(--ink-soft); }
 
 /* Rows of links (top bar, CV/email/GitHub, code links) use the monospace face */
 .links, .what .more { font-family: var(--font-links); font-size: 0.9rem; }
+.intro .links { margin-top: 0.5rem; }
 
 .skip {
   position: absolute; left: -999px; top: 0;
@@ -77,29 +78,72 @@ figcaption, footer span { font-size: 0.95rem; color: var(--ink-soft); }
   padding: 0 1.5rem;
 }
 
-/* Top bar */
-.top {
+/* Top bar: name on the left, menu on the right. The homepage shows the menu only. */
+.bar {
   display: flex; flex-wrap: wrap; align-items: baseline;
-  justify-content: flex-end; gap: 0.3rem 1.5rem;
+  justify-content: space-between; gap: 0.3rem 1.5rem;
   padding: 1.25rem 0 1rem;
   border-bottom: 1px solid var(--rule);
 }
-/* The menu is plain text so it does not read as a second copy of the contact links */
-.top { font-size: 1rem; }
-.top a { padding: 0.3rem 0; text-decoration: none; }
-.top a:hover { text-decoration: underline; }
+.bar-home { justify-content: flex-end; }
+.bar-name { color: var(--ink); font-weight: 600; font-size: 1.2rem; text-decoration: none; padding: 0.3rem 0; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; }
+.bar nav a { padding: 0.3rem 0; text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current="page"] { text-decoration: underline; }
 
 /* Intro */
 .intro {
-  display: grid; grid-template-columns: 1fr auto;
-  gap: 2rem; align-items: start;
-  padding: 2.75rem 0 2.5rem;
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 2.75rem; align-items: start;
+  padding: 3.5rem 0 3rem;
 }
 .intro h1 { margin-bottom: 1rem; }
 .intro-text { display: grid; gap: 0.9rem; }
-.intro-photo { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; }
+.intro-photo { width: 200px; height: 200px; border-radius: 6px; object-fit: cover; }
 .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.25rem; }
 .links a { padding: 0.3rem 0; }
+
+/* Icon links on the homepage. The icon files are used as masks so they take the link color. */
+.icons { display: flex; justify-content: center; gap: 1.6rem; }
+.icons a { display: inline-flex; padding: 0.35rem; margin: -0.35rem; border-radius: 4px; }
+.icon { display: block; width: 1.6rem; height: 1.6rem; background: currentColor; }
+.icon-github { -webkit-mask: url(images/icons/github.svg) center / contain no-repeat; mask: url(images/icons/github.svg) center / contain no-repeat; }
+.icon-email { -webkit-mask: url(images/icons/envelope.svg) center / contain no-repeat; mask: url(images/icons/envelope.svg) center / contain no-repeat; }
+.icon-music { -webkit-mask: url(images/icons/music.svg) center / contain no-repeat; mask: url(images/icons/music.svg) center / contain no-repeat; }
+.icon-linkedin { -webkit-mask: url(images/icons/linkedin.svg) center / contain no-repeat; mask: url(images/icons/linkedin.svg) center / contain no-repeat; }
+
+/* Research interests on the homepage */
+.interests { margin-bottom: 4rem; }
+.interests h2 { margin-bottom: 0.9rem; }
+.interests .thread { margin-bottom: 1.1rem; }
+.interests .aside { font-size: 1.125rem; font-weight: 400; margin-left: 0.35rem; }
+.interests ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.55rem; }
+.interests b { font-weight: 600; }
+
+/* The cat (pet.js) */
+.pet { position: fixed; left: 0; bottom: 0; z-index: 5; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; line-height: 0; }
+.pet canvas { display: block; image-rendering: pixelated; }
+.pet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pet-prop { z-index: 4; color: var(--ink-soft); }
+@media print { .pet { display: none; } }
+
+/* Inner pages */
+main > h1 { margin: 3rem 0 1.5rem; }
+main > .items, main > .life-wide, main > .life-row { margin-bottom: 0; }
+main > section { margin-top: 3rem; }
+main > :last-child { margin-bottom: 4rem; }
+.quote { margin: 0 0 2.25rem; font-style: italic; text-align: center; }
+
+/* Research page: a plain list. Title on one line, authors and venue on the next.
+   Three clearly different levels: a large section heading, a title (red only when it links somewhere), a muted line of authors. */
+main > .pubs-section { border-top: 0; padding: 0; margin-top: 3.25rem; }
+.pubs-section h2 { font-size: 1.75rem; margin-bottom: 1.1rem; }
+.pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+.pubs h3 { font-style: italic; font-weight: 400; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.1rem; }
+.pubs h3 a { color: var(--accent); }
+.pubs p { color: var(--ink-soft); }
+.pubs p a { color: inherit; }
+.lede + .lede { margin-top: -1.25rem; }
 
 /* Sections */
 section { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
@@ -126,15 +170,16 @@ figcaption { margin-top: 0.35rem; }
 /* Footer */
 footer {
   border-top: 1px solid var(--rule);
-  padding: 2rem 0 3rem;
-  display: grid; gap: 0.25rem;
+  padding: 2.25rem 0 5rem;
+  display: grid; gap: 1.1rem; justify-items: center; text-align: center;
 }
+footer .icons a { color: var(--ink); }
+footer .icons a:hover { color: var(--accent); }
 
 @media (max-width: 640px) {
   body { font-size: 1.0625rem; }
-  .top { justify-content: flex-start; }
-  .intro { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
-  .intro-photo { order: -1; width: 112px; height: 112px; }
+  .intro { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 0 2.5rem; }
+  .intro-photo { width: 128px; height: 128px; }
   h1 { font-size: 2rem; }
   .items li { grid-template-columns: 1fr; gap: 0.35rem; }
   .when span { display: inline; }
@@ -143,6 +188,6 @@ footer {
   .life-row { grid-template-columns: repeat(2, 1fr); }
 }
 @media print {
-  .top, .skip { display: none; }
+  .bar nav, .skip { display: none; }
   section { break-inside: avoid; }
 }

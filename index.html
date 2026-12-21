@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ian Sequeira · Statistics &amp; Data Science, UC Santa Barbara</title>
+  <title>Ian Sequeira site preview</title>
   <link rel="canonical" href="https://ian-sequ7.github.io/ian_sequeira/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -12,31 +12,20 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="description" content="Ian Sequeira is a fourth-year Statistics &amp; Data Science and Economics student at UC Santa Barbara, working on statistical methods for evaluating and monitoring AI systems. Applying to PhD programs for Fall 2027.">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ian Sequeira">
-  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://ian-sequ7.github.io/ian_sequeira/">
   <meta property="og:title" content="Ian Sequeira · Statistics &amp; Data Science, UC Santa Barbara">
-  <meta property="og:description" content="Statistical methods for evaluating and monitoring AI systems. Research assistant in the Qu Lab at UC Santa Barbara, applying to PhD programs for Fall 2027.">
+  <meta property="og:description" content="Ian Sequeira is a fourth-year Statistics &amp; Data Science and Economics student at UC Santa Barbara, working on statistical methods for evaluating and monitoring AI systems. Applying to PhD programs for Fall 2027.">
   <meta property="og:image" content="https://ian-sequ7.github.io/ian_sequeira/og-card.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ian Sequeira, Statistics &amp; Data Science and Economics, UC Santa Barbara.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ian Sequeira · Statistics &amp; Data Science, UC Santa Barbara">
-  <meta name="twitter:description" content="Statistical methods for evaluating and monitoring AI systems. Research assistant in the Qu Lab at UC Santa Barbara, applying to PhD programs for Fall 2027.">
-  <meta name="twitter:image" content="https://ian-sequ7.github.io/ian_sequeira/og-card.png">
-  <meta name="twitter:image:alt" content="Ian Sequeira, Statistics &amp; Data Science and Economics, UC Santa Barbara.">
   <meta name="theme-color" content="#7a1f2e">
   <meta name="color-scheme" content="light dark">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="images/about.webp" type="image/webp">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
-
+  <link rel="preload" as="image" href="images/about.webp" type="image/webp">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,227 +46,60 @@
     }
   }
   </script>
-
   <link rel="stylesheet" href="site.css">
 </head>
-
 <body>
 <a href="#main" class="skip">Skip to content</a>
 
 <div class="page">
 
-  <header>
-    <nav class="top" aria-label="Sections">
-      <a href="#research">Research</a>
-      <a href="#writing">Writing</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="files/Ian_Sequeira_CV.pdf">CV (PDF)</a>
+  <header class="bar bar-home">
+    <nav aria-label="Site">
+      <a href="research.html">Research</a>
+      <a href="experience.html">Experience</a>
+      <a href="life.html">Life</a>
+      <a href="files/Ian_Sequeira_CV.pdf">CV</a>
     </nav>
   </header>
 
   <main id="main">
 
     <div class="intro">
-      <div class="intro-text">
-        <h1>Ian Sequeira</h1>
-        <p>I am a fourth-year undergraduate studying Statistics &amp; Data Science and Economics at UC Santa Barbara. I am applying to PhD programs in statistics and operations research for Fall 2027.</p>
-        <p>My research focuses on statistical methods for evaluating and monitoring AI systems, with applications to high-stakes domains such as insurance, healthcare, and finance. I am a research assistant in Annie Qu's lab, developing innovative anytime-valid monitoring techniques for multi-agent LLM pipelines.</p>
-        <p class="links">
-          <a href="files/Ian_Sequeira_CV.pdf">CV</a>
-          <a href="mailto:ian_sequeira@ucsb.edu">ian_sequeira@ucsb.edu</a>
-          <a href="https://github.com/ian-sequ7" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/ian-sequ7/" rel="noopener noreferrer">LinkedIn</a>
-        </p>
-      </div>
       <picture>
         <source srcset="images/about.webp" type="image/webp">
-        <img src="images/about.JPG" alt="Ian Sequeira" class="intro-photo" width="148" height="148" fetchpriority="high">
+        <img src="images/about.JPG" alt="Ian Sequeira" class="intro-photo" width="200" height="200" fetchpriority="high">
       </picture>
+      <div class="intro-text">
+        <h1>Ian Sequeira</h1>
+        <p>I am a fourth-year undergraduate studying Statistics &amp; Data Science and Economics at UC Santa Barbara. I am applying to PhD programs in statistics, computer science, and operations research for Fall 2027.</p>
+        <p>My research focuses on statistical methods for evaluating and monitoring AI systems, with applications to high-stakes domains such as insurance, healthcare, and finance. I am a research assistant in Annie Qu's lab, developing innovative anytime-valid monitoring techniques for multi-agent LLM pipelines. More on the <a href="research.html">research page</a>.</p>
+      </div>
     </div>
 
-    <section id="research" aria-labelledby="h-research">
-      <h2 id="h-research">Research</h2>
-      <p class="lede">Interests: ML reliability, AI systems, distribution-free inference, conformal prediction, algorithmic fairness, insurance risk.</p>
-      <ul class="items">
-        <li>
-          <span class="when"><span>Oct 2025 to present</span><span>Qu Lab, UCSB</span></span>
-          <div class="what">
-            <h3>Compositional Coordination Confidence: Anytime-Valid Monitoring for Multi-Agent LLM Trajectories</h3>
-            <p>A monitor that raises an alarm when a multi-agent LLM pipeline is going wrong, with a fixed false-alarm rate that holds regardless of when monitoring stops.</p>
-            <p>With Yiran Huang and Annie Qu. Manuscript in preparation for the <em>Journal of Data Science</em>.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when"><span>June to Aug 2025</span><span>ISI-BUDS, UC Irvine</span></span>
-          <div class="what">
-            <h3>Instructing Efficient Early-phase Preclinical Alzheimer's Disease Trials</h3>
-            <p>A sample-size framework for Alzheimer's prevention trials. A questionnaire of cognitive concerns would need about 170 participants, compared with more than 5,000 for the standard composite.</p>
-            <p>With Dan Gillen and Josh Grill. Manuscript in preparation for <em>Alzheimer's &amp; Dementia</em>.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when"><span>Sept 2026 to present</span><span>PSTAT 296A-B, UCSB</span></span>
-          <div class="what">
-            <h3>Asset-liability management for insurers and pension funds</h3>
-            <p>How to build an ETF portfolio that reliably pays a fixed liability stream over 1 to 20 years. I built and maintain the team's R package.</p>
-            <p>With Gareth Peters, on a four-person team.</p>
-          </div>
-        </li>
+    <section class="interests" aria-labelledby="h-interests">
+      <h2 id="h-interests">Research Interests <a class="aside" href="research.html">[Papers]</a></h2>
+      <p class="thread">Moving from industry to research, the idiosyncrasy I have found is that deterministically verifying critical systems as they trend toward semi- and fully autonomous states is extremely complex, with many possible answers. Some research directions I have undertaken to gather the tools this problem needs:</p>
+      <ul>
+        <li><b>Reliability of AI systems:</b> multi-agent LLM pipelines, LLM judges, runtime failure detection.</li>
+        <li><b>Uncertainty quantification:</b> conformal prediction, anytime-valid inference, calibration of model confidence.</li>
+        <li><b>Insurance and finance:</b> asset-liability management, AI in actuarial pricing.</li>
+        <li><b>Health and biostatistics:</b> clinical trial design, fairness in health cost prediction.</li>
       </ul>
-    </section>
-
-    <section id="writing" aria-labelledby="h-writing">
-      <h2 id="h-writing">Writing and posters</h2>
-      <ul class="items">
-        <li>
-          <span class="when">Nov 2026</span>
-          <div class="what">
-            <h3>You Cannot Ask a Model How Sure It Is</h3>
-            <p>Article in the AI Bulletin of the Society of Actuaries Research Institute.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Nov 2026</span>
-          <div class="what">
-            <h3>Poster: Compositional Coordination Confidence</h3>
-            <p>Conference on Statistical Foundations of AI, UC Santa Barbara.</p>
-            <p class="more"><a href="https://statfoundations-ai.github.io/" rel="noopener noreferrer">Conference site</a></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Dec 2025</span>
-          <div class="what">
-            <h3>Poster: preclinical Alzheimer's trial design</h3>
-            <p>Clinical Trials on Alzheimer's Disease (CTAD), San Diego. Co-authored.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="experience" aria-labelledby="h-experience">
-      <h2 id="h-experience">Experience</h2>
-      <ul class="items">
-        <li>
-          <span class="when"><span>Sept 2024 to July 2026</span><span>Remote</span></span>
-          <div class="what">
-            <h3>Data Engineering Intern, Alida</h3>
-            <p>Designed and built an AI data exploration platform on Databricks, with a machine learning pipeline that checks every model for leakage, overfitting and stability.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when"><span>Feb to May 2026</span><span>Remote</span></span>
-          <div class="what">
-            <h3>Applied AI Software Engineering Intern, Turing</h3>
-            <p>Built an LLM call-triage pipeline calibrated with conformal prediction. Zero false 911 dispatches on an 800-call held-out test set.</p>
-            <p class="more"><a href="https://github.com/acm-industry/turing-final-cbre" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Sept 2025 to present</span>
-          <div class="what">
-            <h3>Project Executive, ACM Industry at UCSB</h3>
-            <p>I lead an eight-person team on 12-week applied ML projects with industry partners.</p>
-            <p class="more"><a href="https://acmindustry.org/" rel="noopener noreferrer">acmindustry.org</a></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">July 2026 to present</span>
-          <div class="what">
-            <h3>Workshop TA and Research Assistant, Prof. Ian Duncan</h3>
-            <p>I TA his health insurance pricing workshop and help update his SOA exam book.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Sept 2026 to present</span>
-          <div class="what">
-            <h3>Finance &amp; Funding Chair, CampMed at UCSB</h3>
-            <p>Budget and sponsorship for health-equity outreach to high school students.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2025 to 2026</span>
-          <div class="what">
-            <h3>Workshop Instructor, ACM at UCSB</h3>
-            <p>Co-led a four-workshop series on applied ML, multi-agent LLM systems and ML security.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="projects" aria-labelledby="h-projects">
-      <h2 id="h-projects">Projects</h2>
-      <ul class="items">
-        <li>
-          <span class="when">Nov 2025 to Feb 2026</span>
-          <div class="what">
-            <h3>Research Advisor Finder</h3>
-            <p>A free web app that matches students to more than 15,000 professors across 12 STEM fields.</p>
-            <p class="more"><a href="https://research-advisor-finder.vercel.app" rel="noopener noreferrer">Try it</a><a href="https://github.com/ian-sequ7/research-advisor-finder" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">March 2026</span>
-          <div class="what">
-            <h3>Healthcare Financial Toxicity Prediction</h3>
-            <p>Predicted catastrophic out-of-pocket health costs for 20,962 survey respondents and checked the models for fairness.</p>
-            <p class="more"><a href="https://ian-sequ7.github.io/healthcare-financial-toxicity/final_project_resume.html" rel="noopener noreferrer">Write-up</a><a href="https://github.com/ian-sequ7/healthcare-financial-toxicity" rel="noopener noreferrer">Code on GitHub</a></p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="outside" aria-labelledby="h-outside">
-      <h2 id="h-outside">Outside work</h2>
-      <p class="lede">Outside of research I DJ, lift, travel, surf, and mess with my car. Usually some subset of these in a given week. Some of what I play is on <a href="https://tidal.com/@ian_fm" rel="noopener noreferrer">Tidal</a>.</p>
-
-      <figure class="life-wide">
-        <picture>
-          <source srcset="images/life-monterey.webp" type="image/webp">
-          <img src="images/life-monterey.jpg" alt="Walking a dog along the beach in Monterey, with waves breaking behind" width="1600" height="800" loading="lazy">
-        </picture>
-        <figcaption>Monterey, with my favorite dog (Louis)</figcaption>
-      </figure>
-      <div class="life-row">
-        <figure>
-          <picture>
-            <source srcset="images/life-650i.webp" type="image/webp">
-            <img src="images/life-650i.jpg" alt="Silver BMW 650i with its hood open" width="720" height="900" loading="lazy">
-          </picture>
-          <figcaption>The 650i</figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="images/life-snorkel.webp" type="image/webp">
-            <img src="images/life-snorkel.jpg" alt="Snorkeling over a reef, seen from below" width="720" height="900" loading="lazy">
-          </picture>
-          <figcaption>Snorkeling</figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="images/life-naples.webp" type="image/webp">
-            <img src="images/life-naples.jpg" alt="Walking down a street in Naples at night under strings of lights" width="720" height="900" loading="lazy">
-          </picture>
-          <figcaption>World travel</figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="images/life-dog.webp" type="image/webp">
-            <img src="images/life-dog.jpg" alt="Sitting by an ocean-view window, laughing at a dog rolled over on the rug" width="720" height="900" loading="lazy">
-          </picture>
-          <figcaption>More animal loving</figcaption>
-        </figure>
-      </div>
     </section>
 
   </main>
 
   <footer>
-    <a class="email" href="mailto:ian_sequeira@ucsb.edu">ian_sequeira@ucsb.edu</a>
-    <span>Qu Lab · Department of Statistics &amp; Applied Probability · UC Santa Barbara</span>
+    <p class="icons">
+      <a href="https://github.com/ian-sequ7" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><span class="icon icon-github" aria-hidden="true"></span></a>
+      <a href="https://www.linkedin.com/in/ian-sequ7/" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><span class="icon icon-linkedin" aria-hidden="true"></span></a>
+      <a href="mailto:ian_sequeira@ucsb.edu" aria-label="Email ian_sequeira@ucsb.edu" title="ian_sequeira@ucsb.edu"><span class="icon icon-email" aria-hidden="true"></span></a>
+      <a href="https://music.apple.com/profile/ian0x" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><span class="icon icon-music" aria-hidden="true"></span></a>
+    </p>
     <span>&copy; 2026 Ian Sequeira</span>
   </footer>
 
 </div>
+<script src="pet.js" defer></script>
 </body>
 </html>
