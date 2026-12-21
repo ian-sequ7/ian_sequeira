@@ -146,7 +146,6 @@ main > .pubs-section { border-top: 0; padding: 0; margin-top: 3.25rem; }
 .pubs h3 { font-style: italic; font-weight: 400; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.1rem; }
 .pubs h3 a { color: var(--accent); }
 .pubs p { color: var(--ink-soft); }
-.pubs p a { color: inherit; }
 .lede + .lede { margin-top: -1.25rem; }
 
 /* Sections */
