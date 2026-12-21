@@ -193,3 +193,10 @@ footer .icons a:hover { color: var(--accent); }
   .bar nav, .skip { display: none; }
   section { break-inside: avoid; }
 }
+
+/* Project pages: a demo video, then the write-up. */
+.demo { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--rule); margin-bottom: 2.5rem; }
+.prose { max-width: 44rem; }
+.prose p { margin: 0 0 1rem; }
+.prose h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+main > .links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin-top: 2rem; }

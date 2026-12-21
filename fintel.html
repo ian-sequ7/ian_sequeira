@@ -4,126 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fintel · Ian Sequeira</title>
+  <link rel="canonical" href="https://ian-sequ7.github.io/ian_sequeira/fintel.html">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="description" content="Fintel is a terminal-first equity research tool: a small legible factor stack, a set of macro signals, and enough scaffolding to actually use it day-to-day.">
-  <link rel="canonical" href="https://ian-sequ7.github.io/ian_sequeira/fintel.html">
-
-  <!-- Open Graph -->
+  <meta name="description" content="Fintel: a terminal tool for equity research with factor scoring, smart-money tracking and macro indicators. A project by Ian Sequeira.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ian Sequeira">
-  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://ian-sequ7.github.io/ian_sequeira/fintel.html">
   <meta property="og:title" content="Fintel · Ian Sequeira">
-  <meta property="og:description" content="A terminal equity research tool with a small factor stack, macro signals, and just enough scaffolding to use daily.">
+  <meta property="og:description" content="Fintel: a terminal tool for equity research with factor scoring, smart-money tracking and macro indicators. A project by Ian Sequeira.">
   <meta property="og:image" content="https://ian-sequ7.github.io/ian_sequeira/og-card.png">
-  <meta property="og:image:secure_url" content="https://ian-sequ7.github.io/ian_sequeira/og-card.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ian Sequeira — Fintel: terminal equity research tool.">
+  <meta property="og:image:alt" content="Ian Sequeira, Statistics &amp; Data Science and Economics, UC Santa Barbara.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fintel · Ian Sequeira">
-  <meta name="twitter:description" content="A terminal equity research tool with a small factor stack, macro signals, and just enough scaffolding to use daily.">
-  <meta name="twitter:image" content="https://ian-sequ7.github.io/ian_sequeira/og-card.png">
-  <meta name="theme-color" content="#7A1F2E">
-
-  <!-- Preconnect + fonts -->
+  <meta name="theme-color" content="#7a1f2e">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome (for nav hamburger on mobile — matches index.html) -->
-  <script defer src="https://kit.fontawesome.com/31149d48b0.js" crossorigin="anonymous"></script>
-
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
-
 <body>
+<a href="#main" class="skip">Skip to content</a>
 
-  <a href="#main" class="skip-to-content">Skip to content</a>
+<div class="page">
 
-  <!-- Navigation -->
-  <nav class="site-nav">
-    <div class="nav-content">
-      <a href="index.html" class="nav-name">Ian Sequeira</a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
-        <i class="fas fa-bars"></i>
-      </button>
-      <div class="nav-links" id="nav-links">
-        <a href="index.html#about">About</a>
-        <a href="index.html#research">Research</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="files/Ian_Sequeira_CV.pdf" target="_blank">CV</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
+  <header class="bar">
+    <a href="./" class="bar-name">Ian Sequeira</a>
+    <nav aria-label="Site">
+      <a href="research.html">Research</a>
+      <a href="experience.html">Experience</a>
+      <a href="life.html">Life</a>
+      <a href="files/Ian_Sequeira_CV.pdf">CV</a>
+    </nav>
+  </header>
 
   <main id="main">
-    <section class="section">
-      <div class="section-narrow">
 
-        <p class="subpage-back"><a href="index.html#projects">← Back to projects</a></p>
-        <h1 class="subpage-title">Fintel</h1>
-        <p class="subpage-meta">Personal project · 2025 – Present · Python, Astro, React</p>
+    <h1>Fintel</h1>
+    <p class="lede">Personal project, 2025 to present. Python, Astro, React.</p>
 
-        <div class="video-container">
-          <video controls preload="metadata" poster="images/fintel_image.webp">
-            <source src="videos/fintel-video.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </div>
+    <video class="demo" controls preload="metadata" poster="images/fintel_image.webp">
+      <source src="videos/fintel-video.mp4" type="video/mp4">
+    </video>
 
-        <div class="subpage-prose">
+    <div class="prose">
+      <p>I built Fintel because I wanted my own equity research tool that ran from the terminal, something I could iterate on faster than another dashboard. It reads market data from a handful of APIs, scores tickers on a small factor model, and pulls in the macro signals I actually check on a day-to-day basis.</p>
 
-          <p>I built Fintel because I wanted my own equity research tool that ran from the terminal, something I could iterate on faster than another dashboard. It reads market data from a handful of APIs, scores tickers on a small factor model, and pulls in the macro signals I actually check on a day-to-day basis.</p>
+      <h2>Factor scoring</h2>
+      <p>The scoring model is deliberately simple: momentum (25%), quality (25%), valuation (20%), growth (15%), analyst consensus (10%), and smart-money flows (5%). The point wasn't to invent a new factor. It was to see whether a legible, tunable stack could actually change what I looked at day-to-day. It does. Being able to change one weight and re-rank the universe in a few seconds is the whole game.</p>
 
-          <h2>Factor scoring</h2>
-          <p>The scoring model is deliberately simple: momentum (25%), quality (25%), valuation (20%), growth (15%), analyst consensus (10%), and smart-money flows (5%). The point wasn't to invent a new factor. It was to see whether a legible, tunable stack could actually change what I looked at day-to-day. It does. Being able to change one weight and re-rank the universe in a few seconds is the whole game.</p>
+      <h2>Smart-money tracking</h2>
+      <p>Tracks 13F filings, insider Form 4 transactions, and Congressional trades. When insiders are buying or activist funds are taking positions, that gets weighted into the score. Mostly this is a filter for "worth reading more about," not a signal by itself.</p>
 
-          <h2>Smart-money tracking</h2>
-          <p>Tracks 13F filings, insider Form 4 transactions, and Congressional trades. When insiders are buying or activist funds are taking positions, that gets weighted into the score. Mostly this is a filter for "worth reading more about," not a signal by itself.</p>
+      <h2>Macro side</h2>
+      <p>Monitors 22 economic indicators across 8 categories: credit spreads, housing, recession probability (Sahm rule), financial-stress indices, inflation, labor, valuations, currency dynamics. Each maps to sector-level impacts. This part started as a way to sanity-check whether news stories matched the underlying data, and stayed because it turned out to be more informative than the news.</p>
 
-          <h2>Macro side</h2>
-          <p>Monitors 22 economic indicators across 8 categories: credit spreads, housing, recession probability (Sahm rule), financial-stress indices, inflation, labor, valuations, currency dynamics. Each maps to sector-level impacts. This part started as a way to sanity-check whether news stories matched the underlying data, and stayed because it turned out to be more informative than the news.</p>
+      <h2>Everything else</h2>
+      <p>Daily briefings with the economic calendar and historical reaction patterns; portfolio analytics (paper trading, P&amp;L, Sharpe, tax-loss harvesting); a TradingView hookup for technicals. All of it lives behind a CLI I can pipe into other tools.</p>
 
-          <h2>Everything else</h2>
-          <p>Daily briefings with the economic calendar and historical reaction patterns; portfolio analytics (paper trading, P&amp;L, Sharpe, tax-loss harvesting); a TradingView hookup for technicals. All of it lives behind a CLI I can pipe into other tools.</p>
+      <h2>Stack</h2>
+      <p>Python 3.11 with async httpx, SQLite for persistence. Frontend companion in Astro 5 + React 19 + Tailwind 4.</p>
+    </div>
 
-          <h2>Stack</h2>
-          <p>Python 3.11 with async httpx, SQLite for persistence. Frontend companion in Astro 5 + React 19 + Tailwind 4.</p>
+    <p class="links"><a href="https://github.com/ian-sequ7/fintel" rel="noopener noreferrer">Code on GitHub</a><a href="experience.html#h-projects">All projects</a></p>
 
-        </div>
-
-        <div class="subpage-actions">
-          <a href="https://github.com/ian-sequ7/fintel" class="cv-btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-          <a href="index.html#projects" class="cv-btn">← Back to projects</a>
-        </div>
-
-      </div>
-    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <p class="footer-copyright">&copy; 2026 Ian Sequeira</p>
-    <div class="footer-nav">
-      <a href="index.html#about">About</a>
-      <span class="footer-sep">·</span>
-      <a href="index.html#research">Research</a>
-      <span class="footer-sep">·</span>
-      <a href="index.html#projects">Projects</a>
-      <span class="footer-sep">·</span>
-      <a href="index.html#contact">Contact</a>
-    </div>
+  <footer>
+    <p class="icons">
+      <a href="https://github.com/ian-sequ7" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><span class="icon icon-github" aria-hidden="true"></span></a>
+      <a href="https://www.linkedin.com/in/ian-sequ7/" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><span class="icon icon-linkedin" aria-hidden="true"></span></a>
+      <a href="mailto:ian_sequeira@ucsb.edu" aria-label="Email ian_sequeira@ucsb.edu" title="ian_sequeira@ucsb.edu"><span class="icon icon-email" aria-hidden="true"></span></a>
+      <a href="https://music.apple.com/profile/ian0x" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><span class="icon icon-music" aria-hidden="true"></span></a>
+    </p>
+    <span>&copy; 2026 Ian Sequeira</span>
   </footer>
 
-  <script src="script.js"></script>
+</div>
+<script src="pet.js" defer></script>
 </body>
 </html>
