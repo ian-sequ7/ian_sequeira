@@ -10,7 +10,7 @@
   --accent-hover: #5a1521;
   --font-links: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --measure: 44rem;
+  --measure: 56rem;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -108,7 +108,7 @@ section { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
 /* Every item on the page has the same shape:
    when and where on the left, what on the right. */
 .items { display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
-.items li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 2rem; align-items: start; }
+.items li { display: grid; grid-template-columns: 12rem 1fr; gap: 2.5rem; align-items: start; }
 .when { font-size: 0.95rem; line-height: 1.5; padding-top: 0.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .when span { display: block; }
 .what { display: grid; gap: 0.6rem; }
