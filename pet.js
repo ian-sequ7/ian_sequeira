@@ -1,11 +1,19 @@
-// A small pixel cat that lives along the bottom of the window.
-// Everywhere: it follows the pointer, hops when clicked, and chases its ball.
-// On pages with <body data-pet="full"> it also has a food bowl and a cat tree.
+// Jeff, a small pixel cat that lives along the bottom of the window.
+// He follows the pointer, hops when clicked, and chases his ball.
+// On pages with <body data-pet="full"> he is always out and also has a food bowl and a cat tree.
+// Everywhere else he stays away until the footer button calls him, and then stays for the visit.
 // Everything is drawn from the grids below, so there are no image files. Purely decorative.
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var full = document.body.getAttribute('data-pet') === 'full';
   var S = 3; // screen pixels per sprite pixel
+
+  // Whether Jeff is out. Remembered for this visit only; storage can be unavailable, so it is optional.
+  function recall() { try { return window.sessionStorage.getItem('jeff') === '1'; } catch (e) { return false; } }
+  function remember(v) { try { window.sessionStorage.setItem('jeff', v ? '1' : '0'); } catch (e) {} }
+  var out = full || recall();
+  var running = false;
+  var pieces = [];
 
   var BODY = [
     '..........X...X.',
@@ -58,7 +66,9 @@
     c.width = cols * S;
     c.height = rows * S;
     b.appendChild(c);
+    b.hidden = !out;
     document.body.appendChild(b);
+    pieces.push(b);
     return { el: b, canvas: c, ctx: c.getContext('2d'), w: cols * S, h: rows * S };
   }
 
@@ -82,10 +92,10 @@
   }
 
   // --- Pieces ---
-  var cat = sprite(16, 18, 'Pet the cat');
-  var ball = sprite(5, 5, 'Throw the ball');
-  var bowl = full ? sprite(9, 3, 'Fill the food bowl', 'pet-prop') : null;
-  var tree = full ? sprite(16, 13, 'Send the cat to its tree', 'pet-prop') : null;
+  var cat = sprite(16, 18, 'Pet Jeff');
+  var ball = sprite(5, 5, 'Throw the ball for Jeff');
+  var bowl = full ? sprite(9, 3, 'Fill the food bowl for Jeff', 'pet-prop') : null;
+  var tree = full ? sprite(16, 13, 'Send Jeff to his tree', 'pet-prop') : null;
 
   var state = {
     x: 60, target: 60, dir: 1, hop: 0, heart: 0, rest: 0, tick: 0,
@@ -134,6 +144,7 @@
   function wake() { state.mode = 'free'; state.timer = 0; state.rest = 0; }
 
   function step() {
+    if (!out) { running = false; return; }
     state.tick++;
     var colors = drawStatic();
     var max = width() - cat.w - 8;
@@ -241,5 +252,58 @@
     });
   }
 
-  window.requestAnimationFrame(step);
+  function start() {
+    if (running) return;
+    running = true;
+    window.requestAnimationFrame(step);
+  }
+
+  // The footer button. It is hidden in the markup, so without this script nothing shows.
+  var toggle = document.querySelector('[data-jeff]');
+  var words = document.createElement('span');
+  function label() { words.textContent = out ? 'Send Jeff home' : 'Spawn Jeff'; }
+  if (toggle && !full) {
+    // A small sitting Jeff on the button, so it is clear what it does.
+    var face = document.createElement('canvas');
+    var F = 2, grid = CAT.sit.slice(1);
+    face.width = 16 * F; face.height = grid.length * F;
+    face.setAttribute('aria-hidden', 'true');
+    var fctx = face.getContext('2d');
+    function drawFace() {
+      fctx.clearRect(0, 0, face.width, face.height);
+      for (var r = 0; r < grid.length; r++) for (var c = 0; c < 16; c++) {
+        var ch = grid[r][c];
+        if (ch === '.') continue;
+        fctx.fillStyle = ch === 'o' ? token('--paper', '#fff') : getComputedStyle(toggle).color;
+        fctx.fillRect(c * F, r * F, F, F);
+      }
+    }
+    toggle.textContent = '';
+    toggle.appendChild(face);
+    toggle.appendChild(words);
+    drawFace();
+    if (window.matchMedia) {
+      var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+      if (scheme.addEventListener) scheme.addEventListener('change', drawFace);
+    }
+    label();
+    toggle.parentNode.hidden = false;
+    toggle.addEventListener('click', function () {
+      out = !out;
+      remember(out);
+      for (var i = 0; i < pieces.length; i++) pieces[i].hidden = !out;
+      if (out) {
+        // Walk in from the left edge.
+        wake();
+        state.x = reduce ? 60 : -cat.w;
+        state.target = 60;
+        state.dir = 1;
+        state.bx = 150; state.by = 0; state.vx = 0; state.vy = 0;
+        start();
+      }
+      label();
+    });
+  }
+
+  if (out) start();
 })();
